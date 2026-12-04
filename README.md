@@ -1,5 +1,7 @@
 # RAG Resume Analyzer  
 
+> **Catatan:** ini versi Streamlit awal. Versi lanjutan dengan backend Flask dan frontend React ada di [RAG-HR-Resume-Analysis](https://github.com/Nanangsr/RAG-HR-Resume-Analysis).
+
 ## Profil
 - Nama : Nanang Safiu Ridho
 - Posisi : Data Scientist Intern at DataIns
@@ -17,7 +19,7 @@ RAG Resume Analyzer adalah alat komprehensif untuk memproses, menganalisis, dan 
 
 ## Struktur Sistem Inti
 ```bash
-├── .env                     # Variabel lingkungan
+├── .env.example             # Contoh variabel lingkungan (salin ke .env)
 ├── requirements.txt         # Dependensi Python
 ├── main.py                  # Entry point utama aplikasi
 ├── initialize_db.py         # Inisialisasi vector store
@@ -165,13 +167,12 @@ venv\Scripts\activate     # Windows
 pip install -r requirements.txt
 ```
 
-- Atur API Key di .env
+- Salin `.env.example` menjadi `.env`, lalu isi `GROQ_API_KEY` (gratis di https://console.groq.com/keys). Nama model diatur lewat `GROQ_MODEL`; Groq rutin mematikan model lama, jadi cek model aktif di https://console.groq.com/docs/models.
 ``` bash
-GROQ_API_KEY="gsk_xxxxxx" (Dapatkan GROQ API KEY di laman berikut https://console.groq.com/keys)
-EMBEDDING_MODEL="all-MiniLM-L6-v2"
+cp .env.example .env
 ```
 
-- Inisialisasi vector store (opsional):
+- Bangun vector store dari CV di `data/resumes` (wajib sekali di awal; CV di folder ini fiktif):
 ```bash
 python initialize_db.py
 ```

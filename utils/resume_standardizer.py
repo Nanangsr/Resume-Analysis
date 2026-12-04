@@ -23,7 +23,7 @@ class ResumeStandardizer:
         self.domain = domain.lower()
         self.llm = ChatGroq(
             temperature=0,
-            model_name="deepseek-r1-distill-llama-70b",
+            model_name=os.getenv("GROQ_MODEL_STANDARDIZER", "openai/gpt-oss-120b"),
             api_key=os.getenv("GROQ_API_KEY"),
             request_timeout=30,
             model_kwargs={"seed": 42}
