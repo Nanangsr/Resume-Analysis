@@ -2,3 +2,8 @@
 .env
 __pycache__/
 *.pyc
+
+# Local vector store (rebuilt by initialize_db.py)
+vector_store/
+.env.*
+!.env.example

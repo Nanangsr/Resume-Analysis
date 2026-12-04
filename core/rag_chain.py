@@ -30,7 +30,7 @@ class ResumeRagChain:
         self.domain = domain.lower()
         self.llm = ChatGroq(
             temperature=0,
-            model_name="deepseek-r1-distill-llama-70b",
+            model_name=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
             # DIUBAH: Ambil API Key dari Streamlit Secrets, bukan os.getenv
             api_key=st.secrets["GROQ_API_KEY"], 
             request_timeout=120
